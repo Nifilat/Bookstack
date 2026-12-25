@@ -1,8 +1,15 @@
+from io import StringIO
+from unittest.mock import patch
+
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.utils.text import slugify
 
+from .management.commands.import_books import read_catalogue
 from .models import Author, Book, Credit, Genre
+from .open_library import clean_description, is_english
+
+SUMMARY = 'The story of a girl who finds a map in the attic and follows it to the sea, with her brother and a dog. ' * 2
 
 
 def make_book(title='Saltwater', authors=('Katy Hays',), genres=('Mystery',), **overrides):
@@ -143,3 +150,102 @@ class StarterBooksTests(TestCase):
     def test_new_books_can_be_added_after_loading(self):
         self.assertEqual(Book.objects.count(), 13)
         self.assertEqual(make_book().id, 14)
+
+
+class DescriptionTests(SimpleTestCase):
+    def test_drops_notes_after_the_summary(self):
+        for ending in (
+            '\r\n\r\n----------\r\nAlso contained in:\r\n- [Omnibus](https://example.com)',
+            '\n\n([source][1])\n\n  [1]: https://example.com',
+            '\n\nContains:\n- Another book',
+        ):
+            with self.subTest(ending=ending):
+                self.assertEqual(clean_description(f'A good book.{ending}'), 'A good book.')
+
+    def test_drops_source_notes_inside_the_text(self):
+        for text in (
+            'A good book. (Source: Wikipedia)', 'A good book. - Publisher.', 'A good\\[3\\] book.',
+            'From wikipedia:  A good book.', 'A good book.--From publisher description.',
+            'A good book. This description comes from the publisher.',
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(clean_description(text), 'A good book.')
+
+    def test_keeps_link_text_and_removes_formatting(self):
+        self.assertEqual(
+            clean_description('**Bold** and *soft*, by [Ada](https://example.com).'), 'Bold and soft, by Ada.'
+        )
+
+    def test_recognises_english(self):
+        self.assertTrue(is_english(SUMMARY))
+        self.assertFalse(is_english('La historia de una niña que encuentra un mapa y lo sigue hasta el mar.'))
+
+
+class CatalogueTests(SimpleTestCase):
+    def test_every_entry_is_complete_and_listed_once(self):
+        entries = read_catalogue()
+        ids = [entry['id'] for entry in entries]
+        self.assertEqual(len(ids), len(set(ids)))
+        for entry in entries:
+            with self.subTest(title=entry['title']):
+                self.assertRegex(entry['id'], r'^OL\d+W$')
+                self.assertTrue(entry['title'] and all(entry['authors']) and all(entry['genres']))
+
+
+class ImportBooksTests(TestCase):
+    entry = {
+        'id': 'OL1W', 'title': 'Good Omens', 'authors': ['Terry Pratchett', 'Neil Gaiman'],
+        'year': 1990, 'genres': ['Fantasy'], 'description': '', 'cover': '',
+    }
+    doc = {'cover_i': 7, 'ratings_average': 4.256, 'readinglog_count': 90, 'number_of_pages_median': 288}
+
+    def run_import(self, entry=None, doc=None, description=SUMMARY):
+        command = 'books.management.commands.import_books'
+        with patch(f'{command}.OpenLibrary') as library, patch(f'{command}.read_catalogue') as catalogue:
+            catalogue.return_value = [entry or self.entry]
+            library.return_value.details.return_value = {'OL1W': self.doc if doc is None else doc}
+            library.return_value.description.return_value = description
+            errors = StringIO()
+            call_command('import_books', stdout=StringIO(), stderr=errors)
+            return library.return_value, errors.getvalue()
+
+    def test_saves_our_details_with_open_library_ratings(self):
+        self.run_import()
+
+        book = Book.objects.get()
+        self.assertEqual([credit.author.name for credit in book.credits.all()], ['Terry Pratchett', 'Neil Gaiman'])
+        self.assertEqual([genre.name for genre in book.genres.all()], ['Fantasy'])
+        self.assertEqual((str(book.rating), book.readers, book.pages, book.published_year), ('4.26', 90, 288, 1990))
+
+    def test_running_again_applies_corrections_without_duplicates(self):
+        self.run_import()
+        library, _ = self.run_import({**self.entry, 'authors': ['Neil Gaiman'], 'genres': ['Horror']})
+
+        book = Book.objects.get()
+        self.assertEqual([credit.author.name for credit in book.credits.all()], ['Neil Gaiman'])
+        self.assertEqual([genre.name for genre in book.genres.all()], ['Horror'])
+        library.description.assert_not_called()
+
+    def test_our_description_replaces_open_librarys(self):
+        self.run_import()
+        ours = f'Ours. {SUMMARY}'
+        library, _ = self.run_import({**self.entry, 'description': ours})
+
+        self.assertEqual(Book.objects.get().description, ours)
+        library.description.assert_not_called()
+
+    def test_our_cover_replaces_open_librarys(self):
+        self.run_import({**self.entry, 'cover': '42'})
+
+        self.assertEqual(Book.objects.get().cover_image, 'https://covers.openlibrary.org/b/id/42-L.jpg')
+
+    def test_reports_books_it_cannot_use(self):
+        for problem, arguments in {
+            'no cover': {'doc': {**self.doc, 'cover_i': None}},
+            'no rating': {'doc': {**self.doc, 'ratings_average': None}},
+            'description too short': {'description': 'Too short.'},
+        }.items():
+            with self.subTest(problem=problem):
+                _, errors = self.run_import(**arguments)
+                self.assertIn(problem, errors)
+                self.assertFalse(Book.objects.exists())

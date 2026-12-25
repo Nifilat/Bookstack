@@ -50,6 +50,11 @@ A full-stack web application that provides personalized book recommendations to 
    python manage.py loaddata books
    ```
 
+   To add the books listed in `backend/books/catalogue.csv` as well, run the command below. Covers, ratings, page counts and most descriptions come from [Open Library](https://openlibrary.org), so it needs the internet and takes about five minutes the first time. It is safe to run again after editing the list.
+   ```bash
+   python manage.py import_books
+   ```
+
 6. Start the Django development server:
    ```bash
    python manage.py runserver
