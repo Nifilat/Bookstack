@@ -15,12 +15,12 @@ export default async function SearchPage({
     
     return (
       <div className="max-w-4xl mx-auto p-6">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-baseline gap-4 mb-2">
           <BackButton />
           <h1 className="text-xl font-medium">Search Results for &quot;{q}&quot;</h1>
         </div>
         
-        <BookList books={books} title={`Search Results for "${q}"`} />
+        <BookList books={books} />
       </div>
     );
   } catch {
