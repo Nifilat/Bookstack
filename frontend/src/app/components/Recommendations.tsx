@@ -8,6 +8,7 @@ import { fetchMyRecommendations } from '../../../lib/my-books';
 import { Recommendation } from '../../../types';
 import { useAccount } from './AccountProvider';
 import Rating from './Rating';
+import { RecommendationsSkeleton } from './Skeletons';
 
 // Shows books matched to the reader, or the general picks until we know what they like
 export default function Recommendations({ picks }: { picks: Recommendation['book'][] }) {
@@ -20,7 +21,7 @@ export default function Recommendations({ picks }: { picks: Recommendation['book
     fetchMyRecommendations().then(setMatched).catch(() => setFailed(true));
   }, [account]);
 
-  if (loading || (account && !matched && !failed)) return <p className="text-gray-600">Loading...</p>;
+  if (loading || (account && !matched && !failed)) return <RecommendationsSkeleton />;
 
   const personal = Boolean(account && matched?.length);
   const books: Recommendation[] = personal ? matched! : picks.map((book) => ({ book }));

@@ -16,7 +16,7 @@ export default function BookCard({ id, title, author, coverImage, rating, compac
     <Link href={`/book/${id}`} className={`block ${compact ? 'w-full sm:w-32' : 'w-full'}`}>
       <div className="relative">
         {rating && <Rating score={Number(rating)} />}
-        <div className={`relative ${compact ? 'w-full sm:w-32 h-48' : 'w-full h-64'}`}>
+        <div className={`relative rounded-md bg-gray-300/70 ${compact ? 'w-full sm:w-32 h-48' : 'w-full h-64'}`}>
           <Image
             src={coverImage}
             alt={title}

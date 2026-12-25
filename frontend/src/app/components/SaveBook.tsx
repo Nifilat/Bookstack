@@ -6,20 +6,22 @@ import { fetchSavedBook, removeBook, saveBook, STATUSES } from '../../../lib/my-
 import { errorMessage } from '../../../lib/request';
 import { SavedBook } from '../../../types';
 import { useAccount } from './AccountProvider';
+import { Bone } from './Skeletons';
 import { useToast } from './ToastProvider';
 
 export default function SaveBook({ id, title }: { id: number; title: string }) {
   const { account, loading } = useAccount();
   const showToast = useToast();
   const [saved, setSaved] = useState<SavedBook | null>(null);
-  const [busy, setBusy] = useState(true);
+  const [loaded, setLoaded] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!account) return;
     fetchSavedBook(id)
       .then(setSaved)
       .catch((problem) => showToast(errorMessage(problem)))
-      .finally(() => setBusy(false));
+      .finally(() => setLoaded(true));
   }, [account, id, showToast]);
 
   // Shows the change at once, and puts things back if it couldn't be saved
@@ -38,7 +40,7 @@ export default function SaveBook({ id, title }: { id: number; title: string }) {
     }
   };
 
-  if (loading) return <div className="h-11 mb-8" />;
+  if (loading || (account && !loaded)) return <Bone className="h-11 mb-8" />;
 
   if (!account) {
     return (

@@ -10,6 +10,7 @@ import { ListedBook, ReadingStatus } from '../../../types';
 import { useAccount } from '../components/AccountProvider';
 import BookCard from '../components/BookCard';
 import SignInPrompt from '../components/SignInPrompt';
+import { MyBooksSkeleton } from '../components/Skeletons';
 
 const EMPTY: Record<ReadingStatus, string> = {
   want_to_read: 'Nothing waiting to be read.',
@@ -29,7 +30,7 @@ function BookLists() {
   }, []);
 
   if (error) return <p role="alert" className="text-red-700">{error}</p>;
-  if (!books) return <p className="text-gray-600">Loading...</p>;
+  if (!books) return <MyBooksSkeleton />;
   if (books.length === 0) {
     return (
       <p className="text-gray-600">
@@ -88,9 +89,9 @@ export default function MyBooksPage() {
     <div className="max-w-4xl mx-auto p-6">
       <h1 className="text-2xl font-bold mb-6">My Books</h1>
       {loading ? (
-        <p className="text-gray-600">Loading...</p>
+        <MyBooksSkeleton />
       ) : account ? (
-        <Suspense>
+        <Suspense fallback={<MyBooksSkeleton />}>
           <BookLists />
         </Suspense>
       ) : (

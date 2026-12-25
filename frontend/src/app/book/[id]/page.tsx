@@ -2,6 +2,7 @@
 
 import BackButton from '@/app/components/BackButton';
 import SaveBook from '@/app/components/SaveBook';
+import { BookSkeleton } from '@/app/components/Skeletons';
 import React from 'react';
 import { Book } from '../../../../types';
 import { coverSrc } from '../../../../lib/covers';
@@ -14,28 +15,15 @@ import { notFound } from 'next/navigation';
 export default function BookPage({ params }: { params: Promise<{ id: string }> }) {
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
   const [book, setBook] = useState<Book | null>(null);
-  const [loading, setLoading] = useState(true);
-  const unwrappedParams = React.use(params);
+  const [missing, setMissing] = useState(false);
+  const { id } = React.use(params);
 
-  // Fetch book data on component mount
   useEffect(() => {
-    const getBook = async () => {
-      try {
-        const bookData = await fetchBookById(unwrappedParams.id);
-        setBook(bookData);
-      } catch {
-        notFound();
-      } finally {
-        setLoading(false);
-      }
-    };
-    
-    getBook();
-  }, [unwrappedParams.id]);
+    fetchBookById(id).then(setBook).catch(() => setMissing(true));
+  }, [id]);
 
-  if (loading || !book) {
-    return <div className="max-w-2xl mx-auto p-6">Loading...</div>;
-  }
+  if (missing) notFound();
+  if (!book) return <BookSkeleton />;
 
   const toggleDescription = () => {
     setIsDescriptionExpanded(!isDescriptionExpanded);

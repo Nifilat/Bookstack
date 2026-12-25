@@ -12,6 +12,7 @@ import { useAccount } from '../components/AccountProvider';
 import BookCard from '../components/BookCard';
 import CoverFan from '../components/CoverFan';
 import SignInPrompt from '../components/SignInPrompt';
+import { CoverFanSkeleton, ProfileSkeleton, ReadingListsSkeleton } from '../components/Skeletons';
 
 const FAN_SIZE = 5;
 const TOP_GENRES = 5;
@@ -56,6 +57,7 @@ function Profile({ account }: { account: Account }) {
             Reading with BookStack since {new Date(account.date_joined).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
           </p>
         </div>
+        {!books && !error && <CoverFanSkeleton />}
         {books && books.length > 0 && (
           <div className="shrink-0 lg:pr-4">
             <CoverFan books={books.slice(0, FAN_SIZE).map(({ book }) => book)} />
@@ -63,6 +65,7 @@ function Profile({ account }: { account: Account }) {
         )}
       </header>
 
+      {!books && !error && <ReadingListsSkeleton />}
       {books && (
         <nav aria-label="Your lists" className="mt-10 border-b border-gray-300">
           {books.length === 0 ? (
@@ -136,10 +139,12 @@ export default function ProfilePage() {
     <div className="max-w-4xl mx-auto p-6">
       {account ? (
         <Profile account={account} />
+      ) : loading ? (
+        <ProfileSkeleton />
       ) : (
         <>
           <h1 className="text-2xl font-bold mb-6">Profile</h1>
-          {loading ? <p className="text-gray-600">Loading...</p> : <SignInPrompt>Sign in to see your profile.</SignInPrompt>}
+          <SignInPrompt>Sign in to see your profile.</SignInPrompt>
         </>
       )}
     </div>
