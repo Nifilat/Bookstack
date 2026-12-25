@@ -1,0 +1,158 @@
+[
+{
+  "model": "books.book",
+  "pk": 1,
+  "fields": {
+    "title": "Count My Lies",
+    "author": "Sophie Stava",
+    "description": "A read-in-one-night suspense thriller narrated by a compulsive liar whose little white lies allow her to enter into the life and comfort of a wealthy married couple who are harboring much darker secrets themselves. For the millions of us still chasing those gone girls, this is perfect for fans of Lisa Jewell, Lucy Foley, and Laura Dave.",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1742240233i/214151565.jpg",
+    "rating": "3.75",
+    "genre": "Thriller"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 2,
+  "fields": {
+    "title": "The Buffalo Hunter Hunter",
+    "author": "Stephen Graham Jones",
+    "description": "A chilling historical horror novel set in the American west in 1912 following a Lutheran priest who transcribes the life of a vampire who haunts the fields of the Blackfeet reservation looking for justice.\r\n\r\nA diary, written in 1912 by a Lutheran pastor is discovered within a wall. What it unveils is a slow massacre, a chain of events that go back to 217 Blackfeet dead in the snow. Told in transcribed interviews by a Blackfeet named Good Stab, who shares the narrative of his peculiar life over a series of confessional visits. This is an American Indian revenge story written by one of the new masters of horror, Stephen Graham Jones.",
+    "cover_image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1719446747l/214565614._SY475_.jpg",
+    "rating": "4.25",
+    "genre": "Horror"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 3,
+  "fields": {
+    "title": "When the Wolf Comes Home",
+    "author": "Nat Cassidy",
+    "description": "One night, Jess, a struggling actress, finds a five-year-old runaway hiding in the bushes outside her apartment. After a violent, bloody encounter with the boy's father, she and the boy find themselves running for their lives.\r\n\r\nAs they attempt to evade the boy's increasingly desperate father, horrifying incidents of butchery follow them. At first, Jess thinks she understands what they're up against, but she's about to learn there's more to these surreal and grisly events than she could've ever imagined.\r\n\r\nAnd that when the wolf finally comes home, none will be spared.",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1716854520i/211004893.jpg",
+    "rating": "4.51",
+    "genre": "Horror"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 4,
+  "fields": {
+    "title": "The Strawberry Patch Pancake House",
+    "author": "Laurie Gilmore",
+    "description": "Fall in love with the brand new spring romance set in Dream Harbor, from the bestselling author of The Pumpkin Spice Café.\r\n\r\nAs a renowned chef, single-dad Archer never planned on moving to a small town, let alone running a pancake restaurant. But Dream Harbor needs a new chef, and Archer needs a community to help raise his daughter, Olive.\r\n\r\nIris has never managed to hold down a job for more than a few months. So when Mayor Kelly suggests Archer is looking for a nanny, and Iris might be available, she shudders at the thought. But in need of money she reluctantly agrees.\r\n\r\nAs Archer and Iris get used to their new roles, is it possible that they might have more in common than they first thought, or is Olive just determined to play match-maker…\r\n\r\nTropes:\r\n\r\n• single dad\r\n• forced proximity\r\n• slow burn\r\n• found family\r\n• one bed",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1725538620i/213186396.jpg",
+    "rating": "3.98",
+    "genre": "Romance"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 5,
+  "fields": {
+    "title": "Promise Me Sunshine",
+    "author": "Cara Bastone",
+    "description": "Grieving the loss of her best friend, a young woman’s life is turned upside down when she meets a grumpy stranger who swears he can help her live again, in this heartwarming, slow-burn romance by the author of Ready or Not\r\n\r\nLenny’s a bit of a mess at the moment. Her best friend, Lou, recently passed away after a battle with cancer, and her death has left Lenny feeling completely lost. She’s avoiding her concerned parents, the apartment she shared with Lou, and the list of things she’s supposed to do to help her live again. The only thing she can do is temporary babysitting gigs, and luckily, she just landed a great one, helping overworked, single mom Reese and her precocious daughter, Ainsley. It’s not perfect: Ainsley’s uncle, Miles, always seems to be around, and is kind of... a huge jerk. But if Lenny acts like she has it all together, maybe no one will notice she’s falling apart.\r\n\r\nMiles sees right through her though. Turns out, he knows a lot about grief and, surprisingly, he offers her a proposition. He’ll help her complete everything on her “live again” list if she’ll help him connect with Ainsley and overcome his complicated relationship with Reese. Lenny doubts anything can fill the Lou has left behind, but she begins to spend more time with Miles, Lenny is surprised to discover that, sometimes, losing everything is only the first step to finding yourself, and love, again.",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1725631773i/214269328.jpg",
+    "rating": "4.25",
+    "genre": "Romance"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 6,
+  "fields": {
+    "title": "Botticelli's Apprentice: A Graphic Novel",
+    "author": "Ursula Murray Husted",
+    "description": "This funny, empowering graphic novel from rising star Ursula Murray Husted is a gorgeously illustrated glimpse into the forgotten history of Renaissance Italy, following an ambitious young girl's quest to become an apprentice to the famous Sandro Botticelli. \r\n\r\nLife as a chicken girl isn’t so bad, but Mella wants more. Though girls can’t be official apprentices to artists in Florence, Mella has been secretly teaching herself to paint while tending to artist Sandro Botticelli’s chickens.\r\n\r\nWhen one of Botticelli’s actual apprentices discovers Mella’s work, he threatens to take full credit for it. Why does it matter who drew it if it’s good?\r\n\r\nWith the help of unexpected allies, an important patron, and a tenacious stray dog named Blue, Mella must summon all her courage, smarts, and skills to prove her worth and demand the recognition she deserves.",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1727963257i/214557456.jpg",
+    "rating": "4.09",
+    "genre": "Art"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 7,
+  "fields": {
+    "title": "Very Bad at Math",
+    "author": "Hope Larson",
+    "description": "Hijinks, unexpected friendships, and math take center stage in this contemporary middle grade graphic novel perfect for fans of Raina Telgemeier and Kayla Miller from New York Times bestselling and Eisner Award–winning author Hope Larson.\r\n\r\nVerity “Very” Nelson can do it all.\r\n\r\nShe’s student body president, debate club whiz, and first chair clarinetist. You could say she’s pretty much the best at everything…Well, almost everything. Everything except math.\r\n\r\nAnd it’s not like she doesn’t try. Math just doesn’t make sense in her brain. But it better start soon, or else she can kiss her presidency—and her campaign promises—goodbye. Soon Verity finds herself enrolled in a remedial math class where, despite her best efforts, failure persists. All seems lost until a teacher helps her discover the Verity has dyscalculia, a learning disability that causes her to mix up numbers.\r\n\r\nArmed with a new perspective, can Verity pass math, keep her presidency, and make good on her word to the student body she loves so much? Or will her presidency—and perfect reputation—all come crashing down?",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1723168127i/212081522.jpg",
+    "rating": "3.85",
+    "genre": "Graphic Novels"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 8,
+  "fields": {
+    "title": "Spells, Strings, and Forgotten Things",
+    "author": "Breanne Randall",
+    "description": "A young witch cursed with sacrificing memories to cast spells must decide how much she’s willing to lose to save her town in this thrilling tale of magic, love, and self-discovery—from the New York Times bestselling author of The Unfortunate Side Effects of Heartbreak and Magic.\r\n\r\nIn the small town of Gold Springs, Calliope Petridi and her two sisters carefully guard the secret of their magic and the price they must pay to practice it: memories. The more powerful the magic, the greater the memory required.\r\n\r\nLuckily, all Calliope wants to do is forget. Forget the mother who left them without a trace. Forget the cracks in her relationships with her judgmental oldest sister, Thalia, and her distant middle sister, Eurydice. Forget about the very cost of her magic. And most of all, forget the way the love of her life shattered her heart two years ago.\r\n\r\nBut when an ancient evil awakens in their town, the fragile thread that holds the sisters together breaks. As their magic slowly begins to fade, Calliope accidentally binds herself to an annoyingly handsome leader of a rival coven infamous for their ruthless pursuit of power.\r\n\r\nBattling a sizzling chemistry to a man she can't trust, Calliope needs to confront her sisters and the painful memories of her past, dark family secrets, and ancient magic in order to keep the town and all she loves safe. But will she have anything left of herself?",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1722258806i/214269343.jpg",
+    "rating": "3.58",
+    "genre": "Fantasy"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 9,
+  "fields": {
+    "title": "Saltwater",
+    "author": "Katy Hays",
+    "description": "In 1992 Sarah Lingate is found dead below the cliffs of Capri, leaving behind her three-year-old daughter, Helen. Despite suspicions that the old-money Lingates are involved, Sarah’s death is ruled an accident, and every year the family returns to prove it’s true. But on the thirtieth anniversary of Sarah’s death, the Lingates arrive at the villa to find a surprise waiting for them—the necklace Sarah was wearing the night she died.",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1721437094i/215362444.jpg",
+    "rating": "3.66",
+    "genre": "Mystery"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 10,
+  "fields": {
+    "title": "The Bane Witch",
+    "author": "Ava Morgyn",
+    "description": "Practical Magic meets Gone Girl in Ava Morgyn's next dark, spellbinding novel about a woman who is more than a witch - she's a hunter. Piers Corbin has always had an affinity for poisonous things - plants and men. From the pokeweed berries she consumed at age five that led to the accidental death of a stranger, to the husband whose dark proclivities have become… concerning, poison has been at the heart of her story. But when she fakes her own death in an attempt to escape her volatile marriage and goes to stay with her estranged great aunt in the mountains, she realizes her predilection is more than a hunger - it’s a birthright. Piers comes from a long line of poison eaters - Bane Witches – women who ingest deadly plants and use their magic to rid the world of evil men. Piers sets out to earn her place in her family’s gritty but distinguished legacy, all while working at her Aunt Myrtle’s cafe and perpetuating a flirtation with the local, well-meaning sheriff to allay his suspicions on the body count she’s been leaving in her wake. But soon she catches the attention of someone else, a serial killer operating in the area. And that only means one thing - it’s time to feed. In Ava Morgyn’s dark, thrilling novel, The Bane Witch, a very little poison can do a world of good.",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1718938537i/211004908.jpg",
+    "rating": "4.07",
+    "genre": "Mystery"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 11,
+  "fields": {
+    "title": "Gothictown",
+    "author": "Emily Carpenter",
+    "description": "A restaurateur lured by pandemic-era incentives moves her family to a seemingly idyllic town in Georgia.\r\n\r\nThe email message that lands in Billie Hope’s inbox seems like a gift from the universe. For $100 she can purchase a spacious Victorian home in Juliana, Georgia, a small town eager to boost its economy in the wake of the pandemic. She can leave behind her cramped New York City rental and some painful memories. Plus she’ll get a business grant to open a new restaurant in a charming riverside community laden with opportunity.\r\n\r\nAfter some phone calls and one hurried visit, Billie and her husband and daughter are officially part of the \"Juliana Initiative.\" The town is everything promised, and between settling into her lavish home and starting a new restaurant, Billie is busy enough to dismiss misgivings.\r\n\r\nYet those misgivings grow. There’s something about Juliana, something off-kilter and menacing beneath its famous Southern hospitality. No matter how much Billie longed for her family to come here, she’s starting to wonder how, and whether, they’ll ever leave.",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1719373307i/215363236.jpg",
+    "rating": "3.81",
+    "genre": "Mystery"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 12,
+  "fields": {
+    "title": "Propaganda Girls: The Secret War of the Women in the OSS",
+    "author": "Lisa Rogak",
+    "description": "The incredible untold story of four women who helped win WWII by generating a wave of black propaganda.\r\n\r\nBetty MacDonald was a 28-year-old reporter from Hawaii. Zuzka Lauwers grew up in a tiny Czechoslovakian village and knew five languages by the time she was 21. Jane Smith-Hutton was the wife of a naval attaché living in Tokyo. Marlene Dietrich, the German-American actress and singer, was of course one of the biggest stars of the 20th century. These four women, each fascinating in her own right, together contributed to one of the most covert and successful military campaigns in WWII.\r\n\r\nAs members of the OSS, their task was to create a secret brand of propaganda produced with the sole aim to break the morale of Axis soldiers. Working in the European theater, across enemy lines in occupied China, and in Washington, D.C., Betty, Zuzka, Jane, and Marlene forged letters and “official” military orders, wrote and produced entire newspapers, scripted radio broadcasts and songs, and even developed rumors for undercover spies and double agents to spread to the enemy. And outside of a small group of spies, no one knew they existed. Until now.\r\n\r\nIn Propaganda Girls, bestselling author Lisa Rogak brings to vivid life the incredible true story of four unsung heroes, whose spellbinding achievements would change the course of history.",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1718938507i/211003699.jpg",
+    "rating": "3.99",
+    "genre": "Biography"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 13,
+  "fields": {
+    "title": "Ambush",
+    "author": "Colleen Coble",
+    "description": "She'll do anything to uncover the truth of her parents' murder--even work alongside the man who once broke her heart.\r\n\r\nParadise Alden's childhood in Nova Cambridge, Alabama, was idyllic until the night her parents were murdered. Since then life has left her scarred. The abuse she suffered in the foster care system, her first love's betrayal, and the jaguar attack that nearly destroyed her career have led to an unshakable distrust--in men, in God, and maybe in even in herself.\r\n\r\nAfter fifteen years, returning to her hometown is a last resort to finding her life again. She's hoping the wildlife refuge where she's accepted a veterinarian job will be the perfect place to heal from her recent traumas and unlock her memories about the night her parents died. But on the day she arrives at The Sanctuary, a body is discovered on the grounds. And soon, a series of deadly events threatens not only her future but the man who, despite all odds, still makes her pulse stutter. Arson, a shooting, a break-in, and multiple instances of animals being freed from their enclosures all point back to him, but Paradise knows Blake Lawson isn't responsible. Not the man who has been helping his mother manage The Sanctuary these past six months and care for his stepbrothers in the wake of their father's death . . . even if his betrayal years ago cost her everything.\r\n\r\nSomeone dangerous is lurking beneath the town's moss-draped trees, and Paradise refuses to let another murderer disappear into the shadows.",
+    "cover_image": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1720103168i/216052864.jpg",
+    "rating": "4.16",
+    "genre": "Christian"
+  }
+}
+]
