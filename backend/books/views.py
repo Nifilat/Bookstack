@@ -1,13 +1,12 @@
-from rest_framework import viewsets, generics
+from rest_framework import viewsets
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.filters import SearchFilter
 from django_filters.rest_framework import DjangoFilterBackend
 from .models import Book
 from .serializers import BookSerializer
-import random
 
-class BookViewSet(viewsets.ModelViewSet):
+class BookViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Book.objects.all()
     serializer_class = BookSerializer
     filter_backends = [DjangoFilterBackend, SearchFilter]
@@ -24,8 +23,7 @@ class BookViewSet(viewsets.ModelViewSet):
 
 @api_view(['GET'])
 def recommended_books(request):
-    all_books = list(Book.objects.all())
-    recommendations = random.sample(all_books, min(len(all_books), 6))  # Return 6 random books
+    recommendations = Book.objects.order_by('?')[:6]  # Return 6 random books
     serializer = BookSerializer(recommendations, many=True)
     return Response(serializer.data)
 
