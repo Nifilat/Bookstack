@@ -11,7 +11,7 @@ A full-stack web application that provides personalized book recommendations to 
 
 ### Backend
 - **Django** - Python web framework
-- **SQLite** - Database (currently used in development)
+- **PostgreSQL** - Database, hosted on Neon (SQLite works for local development)
 - **Pipenv** - Python dependency management
 
 ## 📋 Prerequisites
