@@ -30,8 +30,7 @@ export default function Sidebar() {
     { id: '01', name: 'HOME', path: '/' },
     { id: '02', name: 'BROWSE', path: '/browse' },
     { id: '03', name: 'MY BOOKS', path: '/my-books' },
-    { id: '04', name: 'COMMUNITY', path: '/community' },
-    { id: '05', name: 'PROFILE', path: '/profile' },
+    { id: '04', name: 'PROFILE', path: '/profile' },
   ];
 
   return (
