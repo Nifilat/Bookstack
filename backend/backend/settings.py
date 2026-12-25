@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'corsheaders',
+    'accounts',
     'books',
     'django_filters',
 ]
@@ -68,6 +69,8 @@ CORS_ALLOWED_ORIGINS = env_list(
     'CORS_ALLOWED_ORIGINS',
     'https://bookstack-cyan.vercel.app,http://localhost:3000',
 )
+# The site passes account requests on to this API, so they arrive with the site's address
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
 
 TEMPLATES = [
     {
@@ -143,6 +146,7 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': ['accounts.authentication.CsrfCheckedSessionAuthentication'],
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticatedOrReadOnly',
     ],
