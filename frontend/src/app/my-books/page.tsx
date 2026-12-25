@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
 import { coverSrc } from '../../../lib/covers';
 import { fetchMyBooks, STATUSES } from '../../../lib/my-books';
 import { errorMessage } from '../../../lib/request';
@@ -19,7 +20,9 @@ const EMPTY: Record<ReadingStatus, string> = {
 function BookLists() {
   const [books, setBooks] = useState<ListedBook[] | null>(null);
   const [error, setError] = useState('');
-  const [status, setStatus] = useState<ReadingStatus | null>(null);
+  // Links from the profile open one list, e.g. /my-books?list=reading
+  const list = useSearchParams().get('list');
+  const [status, setStatus] = useState(STATUSES.find(({ value }) => value === list)?.value ?? null);
 
   useEffect(() => {
     fetchMyBooks().then(setBooks).catch((problem) => setError(errorMessage(problem)));
@@ -87,7 +90,9 @@ export default function MyBooksPage() {
       {loading ? (
         <p className="text-gray-600">Loading...</p>
       ) : account ? (
-        <BookLists />
+        <Suspense>
+          <BookLists />
+        </Suspense>
       ) : (
         <SignInPrompt>Sign in to keep a list of the books you read.</SignInPrompt>
       )}

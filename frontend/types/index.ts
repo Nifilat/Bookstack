@@ -40,11 +40,11 @@ export interface SavedBook {
 }
 
 export interface ListedBook extends SavedBook {
-  book: Pick<Book, 'id' | 'title' | 'author' | 'cover_image' | 'rating'>;
+  book: Pick<Book, 'id' | 'title' | 'author' | 'cover_image' | 'rating' | 'genres'>;
 }
 
 export interface Recommendation {
-  book: ListedBook['book'];
+  book: Omit<ListedBook['book'], 'genres'>;
   // The saved book it is most like
   because?: string;
 }

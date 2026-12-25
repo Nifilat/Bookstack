@@ -79,8 +79,39 @@ a, button {
   }
 }
 
+/* The covers fanned out on the profile */
+.fan-cover {
+  transform: translateY(var(--drop)) rotate(var(--tilt));
+  animation: fan-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.fan-cover:hover,
+.fan-cover:focus-visible {
+  transform: translateY(calc(var(--drop) - 14px)) rotate(var(--tilt));
+}
+
+@keyframes fan-in {
+  from {
+    opacity: 0;
+    transform: translateY(60px) rotate(0deg);
+  }
+}
+
+.grow-bar {
+  transform-origin: left;
+  animation: grow-bar 0.8s ease-out backwards;
+}
+
+@keyframes grow-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .toast {
+  .toast,
+  .fan-cover,
+  .grow-bar {
     animation: none;
   }
 }
