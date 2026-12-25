@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
+import Logo from './Logo';
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -39,6 +40,7 @@ export default function Sidebar() {
       {!isOpen && (
         <button 
           onClick={() => setIsOpen(true)}
+          aria-label="Open menu"
           className="fixed top-4 left-4 z-30 sm:hidden bg-gray-900 text-white rounded-md p-2"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -52,11 +54,13 @@ export default function Sidebar() {
         isOpen ? 'translate-x-0' : '-translate-x-full sm:translate-x-0'
       } fixed sm:sticky top-0 z-40 w-64 bg-gray-900 text-white h-screen transition-transform duration-300 ease-in-out`}>
         <div className="p-6 h-full flex flex-col">
-          {/* Only show close button on small screens */}
-          <div className="flex justify-end mb-12 sm:hidden">
+          <div className="flex items-center justify-between mb-12">
+            <Logo />
+            {/* Only show close button on small screens */}
             <button 
               onClick={() => setIsOpen(false)} 
-              className="rounded-full border border-gray-700 p-2"
+              aria-label="Close menu"
+              className="sm:hidden rounded-full border border-gray-700 w-10 h-10"
             >
               <span className="text-xl">×</span>
             </button>

@@ -6,7 +6,7 @@ import Sidebar from './components/Sidebar';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Book Recommendation App',
+  title: 'BookStack',
   description: 'Discover your next favorite book',
 };
 
