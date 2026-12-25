@@ -81,6 +81,10 @@ To run a command on the live database, put its URL in `LIVE_DATABASE_URL` in `.e
 
 Readers sign up with an email and password. The site passes `/api/account` and `/api/my-books` requests on to the API (see `frontend/next.config.ts`), so the login cookie belongs to the site's own address. If the site moves to a new address, add it to `CORS_ALLOWED_ORIGINS`.
 
+#### Recommendations
+
+Signed-in readers get books that share genres and authors with the ones they saved. High ratings count more, low ratings steer away from similar books, and rare genres count more than common ones. The scoring is in `backend/library/recommendations.py`. Everyone else sees a random selection.
+
 ### Frontend Setup
 
 1. Navigate to the frontend directory:

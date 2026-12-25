@@ -1,4 +1,4 @@
-import { ListedBook, ReadingStatus, SavedBook } from '../types';
+import { ListedBook, ReadingStatus, Recommendation, SavedBook } from '../types';
 import { request } from './request';
 
 export const STATUSES: { value: ReadingStatus; label: string }[] = [
@@ -9,6 +9,10 @@ export const STATUSES: { value: ReadingStatus; label: string }[] = [
 
 export async function fetchMyBooks(): Promise<ListedBook[]> {
   return (await request('/my-books')).json();
+}
+
+export async function fetchMyRecommendations(): Promise<Recommendation[]> {
+  return (await request('/my-books/recommendations')).json();
 }
 
 export async function fetchSavedBook(id: number): Promise<SavedBook | null> {
