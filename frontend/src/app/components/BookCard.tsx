@@ -7,7 +7,7 @@ interface BookCardProps {
   title: string;
   author: string;
   coverImage: string;
-  rating?: number;
+  rating?: string;
   compact?: boolean;
 }
 
@@ -15,15 +15,15 @@ export default function BookCard({ id, title, author, coverImage, rating, compac
   return (
     <Link href={`/book/${id}`} className={`block ${compact ? 'w-full sm:w-32' : 'w-full'}`}>
       <div className="relative">
-        {rating && <Rating score={rating} />}
+        {rating && <Rating score={Number(rating)} />}
         {/* Use real cover image if available, fallback to placeholder */}
         <div className={`relative ${compact ? 'w-full sm:w-32 h-48' : 'w-full h-64'}`}>
           <Image
             src={coverImage.startsWith('http') ? coverImage : `/api/placeholder/180/280`}
             alt={title}
-            layout="fill"
-            objectFit="cover"
-            className="rounded-md shadow-lg"
+            fill
+            sizes="(min-width: 768px) 25vw, 50vw"
+            className="object-cover rounded-md shadow-lg"
           />
         </div>
       </div>

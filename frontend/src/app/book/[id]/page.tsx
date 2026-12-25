@@ -5,7 +5,8 @@ import React from 'react';
 import { Book } from '../../../../types';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { fetchBookById } from '../../../../lib/api';
+import Link from 'next/link';
+import { fetchBookById, genreSlug } from '../../../../lib/api';
 import { notFound } from 'next/navigation';
 
 export default function BookPage({ params }: { params: Promise<{ id: string }> }) {
@@ -41,7 +42,7 @@ export default function BookPage({ params }: { params: Promise<{ id: string }> }
 
 return (
     <div className="max-w-md mx-auto p-6">
-      <div className="fflex items-center justify-between mb-6">
+      <div className="flex items-center justify-between mb-6">
       <BackButton />
       </div>
       
@@ -55,14 +56,26 @@ return (
             className="w-full h-full object-contain"
           />
           <div className="absolute top-0 right-0 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md">
-            <span className="text-sm font-medium">{book.rating || '4.9'}</span>
+            <span className="text-sm font-medium">{Number(book.rating).toFixed(1)}</span>
           </div>
         </div>
       </div>
       
       <div className="text-center mb-8">
         <p className="text-gray-600 mb-2">{book.author}</p>
-        <h1 className="text-2xl font-medium mb-6">{book.title}</h1>
+        <h1 className="text-2xl font-medium mb-3">{book.title}</h1>
+        <p className="text-sm text-gray-600 mb-3">
+          {[book.published_year, book.pages && `${book.pages} pages`].filter(Boolean).join(' · ')}
+        </p>
+        <ul className="flex flex-wrap justify-center gap-2 mb-6">
+          {book.genres.map((genre) => (
+            <li key={genre}>
+              <Link href={`/genre/${genreSlug(genre)}`} className="px-3 py-1 text-sm bg-white rounded-full hover:bg-gray-200 transition-colors">
+                {genre}
+              </Link>
+            </li>
+          ))}
+        </ul>
         
         {/* Description container with conditional height and fade effect */}
         <div className="relative">
@@ -71,7 +84,7 @@ return (
               isDescriptionExpanded ? '' : 'max-h-32 overflow-hidden'
             }`}
           >
-            <p className="leading-relaxed">{book.description}</p>
+            <p className="leading-relaxed whitespace-pre-line">{book.description}</p>
           </div>
           
           {/* Fade effect - only shows when description is collapsed */}
