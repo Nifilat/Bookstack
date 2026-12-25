@@ -1,6 +1,7 @@
 'use client';
 
 import BackButton from '@/app/components/BackButton';
+import SaveBook from '@/app/components/SaveBook';
 import React from 'react';
 import { Book } from '../../../../types';
 import { coverSrc } from '../../../../lib/covers';
@@ -54,6 +55,7 @@ return (
             alt={book.title}
             width={300}
             height={450}
+            priority
             className="w-full h-full object-contain"
           />
           <div className="absolute top-0 right-0 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md">
@@ -77,6 +79,7 @@ return (
             </li>
           ))}
         </ul>
+        <SaveBook id={book.id} title={book.title} />
         
         {/* Description container with conditional height and fade effect */}
         <div className="relative">
@@ -90,15 +93,15 @@ return (
           
           {/* Fade effect - only shows when description is collapsed */}
           {!isDescriptionExpanded && (
-            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
+            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-gray-100 to-transparent"></div>
           )}
         </div>
       </div>
       
-      <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2">
+      <div className="flex justify-center">
         <button 
           onClick={toggleDescription}
-          className="h-12 w-12 rounded-full bg-gray-900 flex items-center justify-center shadow-lg"
+          className="h-12 w-12 rounded-full bg-gray-900 flex items-center justify-center cursor-pointer"
           aria-label={isDescriptionExpanded ? "Show less" : "Show more"}
         >
           {isDescriptionExpanded ? (

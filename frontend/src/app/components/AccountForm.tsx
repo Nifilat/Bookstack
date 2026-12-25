@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { AccountError, logIn, signUp } from '../../../lib/account';
+import { logIn, signUp } from '../../../lib/account';
+import { RequestError } from '../../../lib/request';
 import { useAccount } from './AccountProvider';
 
 interface FieldProps {
@@ -47,7 +48,7 @@ export default function AccountForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
   const router = useRouter();
   const next = useSearchParams().get('next');
   const { account, setAccount } = useAccount();
-  const [error, setError] = useState<AccountError | null>(null);
+  const [error, setError] = useState<RequestError | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -66,7 +67,7 @@ export default function AccountForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
         ? await signUp({ name: String(values.get('name')), email, password })
         : await logIn({ email, password }));
     } catch (problem) {
-      setError(problem instanceof AccountError ? problem : new AccountError('Something went wrong. Please try again.'));
+      setError(problem instanceof RequestError ? problem : new RequestError('Something went wrong. Please try again.'));
       setBusy(false);
     }
   };

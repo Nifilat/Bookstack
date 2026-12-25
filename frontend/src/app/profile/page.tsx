@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { AccountError, logOut } from '../../../lib/account';
+import { logOut } from '../../../lib/account';
+import { errorMessage } from '../../../lib/request';
 import { useAccount } from '../components/AccountProvider';
+import ReadingCounts from '../components/ReadingCounts';
 import SignInPrompt from '../components/SignInPrompt';
 
 export default function ProfilePage() {
@@ -14,7 +16,7 @@ export default function ProfilePage() {
       await logOut();
       setAccount(null);
     } catch (problem) {
-      setError(problem instanceof AccountError ? problem.message : 'You are still signed in. Please try again.');
+      setError(errorMessage(problem));
     }
   };
 
@@ -35,6 +37,7 @@ export default function ProfilePage() {
               </dd>
             </div>
           </dl>
+          <ReadingCounts />
           <button onClick={handleLogOut} className="px-5 py-2.5 rounded border border-gray-900 font-medium hover:bg-gray-200 cursor-pointer">
             Log out
           </button>

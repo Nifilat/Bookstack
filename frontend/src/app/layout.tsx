@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import AccountProvider from './components/AccountProvider';
 import Sidebar from './components/Sidebar';
+import ToastProvider from './components/ToastProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -20,8 +21,10 @@ export default function RootLayout({
     <html lang="en">
       <body className="flex flex-col sm:flex-row min-h-screen">
         <AccountProvider>
-          <Sidebar />
-          <main className={`flex-1 bg-gray-100 min-h-screen pt-16 sm:pt-0 ${inter.className}`}>{children}</main>
+          <ToastProvider>
+            <Sidebar />
+            <main className={`flex-1 bg-gray-100 min-h-screen pt-16 sm:pt-0 ${inter.className}`}>{children}</main>
+          </ToastProvider>
         </AccountProvider>
       </body>
     </html>

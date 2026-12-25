@@ -79,7 +79,7 @@ To run a command on the live database, put its URL in `LIVE_DATABASE_URL` in `.e
 
 #### Accounts
 
-Readers sign up with an email and password. The site passes `/api/account` requests on to the API (see `frontend/next.config.ts`), so the login cookie belongs to the site's own address. If the site moves to a new address, add it to `CORS_ALLOWED_ORIGINS`.
+Readers sign up with an email and password. The site passes `/api/account` and `/api/my-books` requests on to the API (see `frontend/next.config.ts`), so the login cookie belongs to the site's own address. If the site moves to a new address, add it to `CORS_ALLOWED_ORIGINS`.
 
 ### Frontend Setup
 

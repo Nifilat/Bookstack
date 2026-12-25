@@ -30,3 +30,15 @@ export interface Account {
   email: string;
   date_joined: string;
 }
+
+export type ReadingStatus = 'want_to_read' | 'reading' | 'finished';
+
+export interface SavedBook {
+  status: ReadingStatus;
+  // The reader's own rating, 1 to 5
+  rating: number | null;
+}
+
+export interface ListedBook extends SavedBook {
+  book: Pick<Book, 'id' | 'title' | 'author' | 'cover_image' | 'rating'>;
+}
