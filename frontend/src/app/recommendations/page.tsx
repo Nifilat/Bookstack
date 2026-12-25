@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import BackButton from '../components/BackButton';
 import { fetchRecommendations } from '../../../lib/api';
+import { coverSrc } from '../../../lib/covers';
 import { Book } from '../../../types';
 
 // A new set of books on every visit
@@ -26,7 +27,7 @@ export default async function RecommendationsPage() {
               {/* Main book cover */}
               <div className="relative w-full sm:w-1/3">
                 <Image 
-                  src={book.cover_image || `/api/placeholder/300/450`} 
+                  src={coverSrc(book.cover_image)}
                   alt={book.title}
                   width={300}
                   height={450}

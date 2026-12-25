@@ -3,6 +3,7 @@
 import BackButton from '@/app/components/BackButton';
 import React from 'react';
 import { Book } from '../../../../types';
+import { coverSrc } from '../../../../lib/covers';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -49,7 +50,7 @@ return (
       <div className="flex flex-col items-center mb-8">
         <div className="relative w-48 md:w-56 aspect-[2/3] rounded-md overflow-hidden mb-6">
           <Image 
-            src={book.cover_image || `/api/placeholder/300/450`} 
+            src={coverSrc(book.cover_image)}
             alt={book.title}
             width={300}
             height={450}

@@ -1,4 +1,5 @@
 import { Book } from '../../../types';
+import { coverSrc } from '../../../lib/covers';
 import BookCard from './BookCard';
 import Link from 'next/link';
 
@@ -33,7 +34,7 @@ export default function BookList({ books = [], title, viewMoreLink, compact = fa
             id={book.id.toString()}
             title={book.title}
             author={book.author}
-            coverImage={book.cover_image || `/api/placeholder/180/280`}
+            coverImage={coverSrc(book.cover_image)}
             rating={book.rating}
             compact={compact}
           />

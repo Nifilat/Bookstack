@@ -55,6 +55,11 @@ A full-stack web application that provides personalized book recommendations to 
    python manage.py import_books
    ```
 
+   Then, with the API running, save copies of any new covers for the frontend. Until you do, those covers load from Open Library, which is slow:
+   ```bash
+   cd ../frontend && NEXT_PUBLIC_API_URL=http://localhost:8000/api npm run covers
+   ```
+
 6. Start the Django development server:
    ```bash
    python manage.py runserver

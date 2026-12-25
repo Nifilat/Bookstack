@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "covers": "node scripts/covers.mjs"
   },
   "dependencies": {
     "next": "^15.5.31",

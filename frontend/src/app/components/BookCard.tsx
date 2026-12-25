@@ -16,10 +16,9 @@ export default function BookCard({ id, title, author, coverImage, rating, compac
     <Link href={`/book/${id}`} className={`block ${compact ? 'w-full sm:w-32' : 'w-full'}`}>
       <div className="relative">
         {rating && <Rating score={Number(rating)} />}
-        {/* Use real cover image if available, fallback to placeholder */}
         <div className={`relative ${compact ? 'w-full sm:w-32 h-48' : 'w-full h-64'}`}>
           <Image
-            src={coverImage.startsWith('http') ? coverImage : `/api/placeholder/180/280`}
+            src={coverImage}
             alt={title}
             fill
             sizes="(min-width: 768px) 25vw, 50vw"

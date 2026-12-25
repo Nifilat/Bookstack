@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import SearchBar from './components/SearchBar';
 import { Book } from '../../types';
+import { coverSrc } from '../../lib/covers';
 import Link from 'next/link';
 import { fetchBooksByGenre } from '../../lib/api';
 
@@ -28,7 +29,7 @@ export default async function Home() {
       <div key={book.id} className="group relative">
         <div className="relative">
           <Image 
-            src={book.cover_image || `/api/placeholder/220/320`} 
+            src={coverSrc(book.cover_image)}
             alt={book.title}
             width={220}
             height={320}
@@ -76,7 +77,7 @@ export default async function Home() {
         >
             <div className="relative">
             <Image 
-              src={book.cover_image || `/api/placeholder/150/220`} 
+              src={coverSrc(book.cover_image)}
               alt={book.title}
               width={96} // 24 * 4 (tailwind width in pixels)
               height={144} // 36 * 4 (tailwind height in pixels)
