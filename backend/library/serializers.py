@@ -16,8 +16,13 @@ class ListedBookSerializer(BookSerializer):
         fields = ['id', 'title', 'author', 'cover_image', 'rating']
 
 
+class ShelvedBookSerializer(ListedBookSerializer):
+    class Meta(ListedBookSerializer.Meta):
+        fields = [*ListedBookSerializer.Meta.fields, 'genres']
+
+
 class SavedBookWithDetailsSerializer(SavedBookSerializer):
-    book = ListedBookSerializer()
+    book = ShelvedBookSerializer()
 
     class Meta(SavedBookSerializer.Meta):
         fields = ['status', 'rating', 'book']

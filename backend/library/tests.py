@@ -50,11 +50,12 @@ class MyBooksTests(TestCase):
         self.assertEqual([entry['book']['title'] for entry in entries], ['Saltwater', 'Gothictown'])
         self.assertEqual(entries[0]['book']['author'], 'Katy Hays')
         self.assertEqual(entries[0]['rating'], 4)
+        self.assertIn('genres', entries[0]['book'])
 
     def test_list_query_count_does_not_grow(self):
         for number in range(6):
             self.save(make_book(title=f'Book {number}'), status='reading')
-        with self.assertNumQueries(5):  # session, reader, saved books, credits, authors
+        with self.assertNumQueries(6):  # session, reader, saved books, credits, authors, genres
             self.client.get(reverse('my-books'))
 
     def test_rejects_bad_details_and_unknown_books(self):

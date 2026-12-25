@@ -17,7 +17,9 @@ class MyBooksView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        saved = request.user.saved_books.select_related('book').prefetch_related('book__credits__author')
+        saved = request.user.saved_books.select_related('book').prefetch_related(
+            'book__credits__author', 'book__genres'
+        )
         return Response(SavedBookWithDetailsSerializer(saved, many=True).data)
 
 
