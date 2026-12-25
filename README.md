@@ -17,7 +17,7 @@ A full-stack web application that provides personalized book recommendations to 
 ## 📋 Prerequisites
 
 - Node.js (v18 or higher)
-- Python (v3.8 or higher)
+- Python 3.13
 - Pipenv
 
 ## 🛠️ Setup Instructions
@@ -39,15 +39,28 @@ A full-stack web application that provides personalized book recommendations to 
    pipenv shell
    ```
 
-4. Run migrations:
+4. Copy the example settings. With `DATABASE_URL` empty, the app uses a local SQLite file. Set it to a PostgreSQL URL to use PostgreSQL, as the live app does:
    ```bash
-   python manage.py migrate
+   cp .env.example .env
    ```
 
-5. Start the Django development server:
+5. Leave and re-enter `pipenv shell` so it picks up `.env`, then create the tables and load the starter books:
+   ```bash
+   python manage.py migrate
+   python manage.py loaddata books
+   ```
+
+6. Start the Django development server:
    ```bash
    python manage.py runserver
    ```
+
+7. Run the tests:
+   ```bash
+   python manage.py test
+   ```
+
+In production, set `DJANGO_SECRET_KEY` and `DATABASE_URL`, and leave `DJANGO_DEBUG` unset.
 
 ### Frontend Setup
 
