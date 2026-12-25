@@ -87,3 +87,73 @@ class MyBooksTests(TestCase):
         client = Client(enforce_csrf_checks=True)
         client.force_login(self.ada)
         self.assertEqual(self.save(client=client, status='reading').status_code, 403)
+
+
+class RecommendationTests(TestCase):
+    def setUp(self):
+        self.ada = User.objects.create_user('ada@example.com')
+        self.client.force_login(self.ada)
+        self.dune = make_book('Dune', ['Frank Herbert'], ['Science Fiction', 'Classics'])
+        self.emma = make_book('Emma', ['Jane Austen'], ['Romance', 'Classics'])
+        self.foundation = make_book('Foundation', ['Isaac Asimov'], ['Science Fiction', 'Classics'])
+        self.neuromancer = make_book('Neuromancer', ['William Gibson'], ['Science Fiction'])
+        self.persuasion = make_book('Persuasion', ['Jane Austen'], ['Romance', 'Classics'])
+        self.gothictown = make_book('Gothictown', ['Emily Carpenter'], ['Horror'])
+
+    def save(self, book, status='finished', rating=None):
+        SavedBook.objects.create(user=self.ada, book=book, status=status, rating=rating)
+
+    def suggested(self):
+        entries = self.client.get(reverse('my-recommendations')).json()
+        return {entry['book']['title']: entry['because'] for entry in entries}
+
+    def test_suggests_similar_books_and_says_why(self):
+        self.save(self.dune, rating=5)
+        suggested = self.suggested()
+        self.assertEqual(list(suggested)[0], 'Foundation')
+        self.assertEqual(suggested['Foundation'], 'Dune')
+        self.assertNotIn('Dune', suggested)
+        self.assertNotIn('Gothictown', suggested)
+
+    def test_a_low_rating_steers_away(self):
+        self.save(self.dune, rating=5)
+        self.save(self.emma, rating=1)
+        suggested = self.suggested()
+        self.assertIn('Neuromancer', suggested)
+        self.assertNotIn('Persuasion', suggested)
+
+    def test_being_old_is_not_enough_to_be_similar(self):
+        self.save(self.emma, rating=5)
+        suggested = self.suggested()
+        self.assertEqual(list(suggested)[0], 'Persuasion')
+        make_book('Middlemarch Again', ['George Eliot'], ['Romance'])
+        self.assertLess(list(self.suggested()).index('Middlemarch Again'), 2)
+
+    def test_reasons_are_spread_between_equally_similar_books(self):
+        self.save(self.neuromancer, rating=5)
+        self.save(make_book('Artemis', ['Andy Weir'], ['Science Fiction']), rating=5)
+        for number in range(4):
+            make_book(f'Space {number}', [f'Author {number}'], ['Science Fiction'])
+        self.assertEqual(set(self.suggested().values()), {'Neuromancer', 'Artemis'})
+
+    def test_only_low_ratings_or_nothing_saved_gives_no_suggestions(self):
+        self.assertEqual(self.suggested(), {})
+        self.save(self.dune, rating=1)
+        self.assertEqual(self.suggested(), {})
+
+    def test_never_more_than_two_books_by_one_author(self):
+        for number in range(4):
+            make_book(f'Asimov {number}', ['Isaac Asimov'], ['Science Fiction'])
+        self.save(self.foundation, rating=5)
+        self.assertEqual(sum(title.startswith('Asimov') for title in self.suggested()), 2)
+
+    def test_query_count_does_not_grow(self):
+        self.save(self.dune, rating=5)
+        for number in range(6):
+            make_book(f'Space {number}', [f'Author {number}'], ['Science Fiction'])
+        with self.assertNumQueries(7):  # session, reader, saved books, books, genres, credits, authors
+            self.suggested()
+
+    def test_visitors_must_sign_in(self):
+        self.client.logout()
+        self.assertEqual(self.client.get(reverse('my-recommendations')).status_code, 403)

@@ -8,7 +8,8 @@ from rest_framework.views import APIView
 from books.models import Book
 
 from .models import SavedBook
-from .serializers import SavedBookSerializer, SavedBookWithDetailsSerializer
+from .recommendations import recommend
+from .serializers import ListedBookSerializer, SavedBookSerializer, SavedBookWithDetailsSerializer
 
 
 @method_decorator(never_cache, name='dispatch')
@@ -42,3 +43,14 @@ class MyBookView(APIView):
     def delete(self, request, book_id):
         request.user.saved_books.filter(book_id=book_id).delete()
         return Response(status=204)
+
+
+@method_decorator(never_cache, name='dispatch')
+class RecommendationsView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        return Response([
+            {'book': ListedBookSerializer(book).data, 'because': because.title}
+            for book, because in recommend(request.user)
+        ])
