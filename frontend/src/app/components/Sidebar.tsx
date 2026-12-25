@@ -2,31 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useAccount } from './AccountProvider';
 import Logo from './Logo';
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(true);
+  // Only matters on phones; larger screens always show the menu
+  const [isOpen, setIsOpen] = useState(false);
   const { account, loading } = useAccount();
-  
-  // Set isOpen to false on mobile devices initially
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 640) {
-        setIsOpen(false);
-      } else {
-        setIsOpen(true);
-      }
-    };
-    
-    // Set initial state
-    handleResize();
-    
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
   
   const menuItems = [
     { id: '01', name: 'HOME', path: '/' },
@@ -53,7 +37,7 @@ export default function Sidebar() {
       {/* Sidebar - conditionally rendered */}
       <div className={`${
         isOpen ? 'translate-x-0' : '-translate-x-full sm:translate-x-0'
-      } fixed sm:sticky top-0 z-40 w-64 bg-gray-900 text-white h-screen transition-transform duration-300 ease-in-out`}>
+      } fixed sm:sticky top-0 z-40 w-64 bg-gray-900 text-white h-screen transition-transform duration-300 ease-in-out sm:transition-none`}>
         <div className="p-6 h-full flex flex-col">
           <div className="flex items-center justify-between mb-12">
             <Logo />
@@ -74,7 +58,7 @@ export default function Sidebar() {
                   <Link 
                     href={item.path} 
                     className="flex items-center"
-                    onClick={() => window.innerWidth < 640 && setIsOpen(false)}
+                    onClick={() => setIsOpen(false)}
                   >
                     <span className="text-sm mr-4 text-gray-500">{item.id}</span>
                     <span className={`text-xl ${pathname === item.path ? 'text-white' : 'text-gray-500'}`}>
@@ -94,7 +78,7 @@ export default function Sidebar() {
                 <Link
                   href={account ? '/profile' : '/sign-in'}
                   className="text-gray-300 hover:text-white"
-                  onClick={() => window.innerWidth < 640 && setIsOpen(false)}
+                  onClick={() => setIsOpen(false)}
                 >
                   {account ? account.name : 'Sign in'}
                 </Link>
