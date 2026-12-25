@@ -24,3 +24,9 @@ export interface BookPage {
   previous: string | null;
   results: Book[];
 }
+
+export interface Account {
+  name: string;
+  email: string;
+  date_joined: string;
+}

@@ -72,6 +72,15 @@ A full-stack web application that provides personalized book recommendations to 
 
 In production, set `DJANGO_SECRET_KEY` and `DATABASE_URL`, and leave `DJANGO_DEBUG` unset.
 
+To run a command on the live database, put its URL in `LIVE_DATABASE_URL` in `.env` and use `live.sh`, which asks first:
+```bash
+./live.sh migrate
+```
+
+#### Accounts
+
+Readers sign up with an email and password. The site passes `/api/account` requests on to the API (see `frontend/next.config.ts`), so the login cookie belongs to the site's own address. If the site moves to a new address, add it to `CORS_ALLOWED_ORIGINS`.
+
 ### Frontend Setup
 
 1. Navigate to the frontend directory:

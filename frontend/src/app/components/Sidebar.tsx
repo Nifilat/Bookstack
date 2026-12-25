@@ -3,11 +3,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
+import { useAccount } from './AccountProvider';
 import Logo from './Logo';
 
 export default function Sidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(true);
+  const { account, loading } = useAccount();
   
   // Set isOpen to false on mobile devices initially
   useEffect(() => {
@@ -85,7 +87,19 @@ export default function Sidebar() {
           </nav>
           
           <div className="mt-auto mb-8">
-            <div className="w-full h-1 bg-gray-800 rounded"></div>
+            <div className="w-full h-1 bg-gray-800 rounded mb-6"></div>
+            {/* Keeps its height while loading so nothing jumps */}
+            <div className="h-6 truncate">
+              {!loading && (
+                <Link
+                  href={account ? '/profile' : '/sign-in'}
+                  className="text-gray-300 hover:text-white"
+                  onClick={() => window.innerWidth < 640 && setIsOpen(false)}
+                >
+                  {account ? account.name : 'Sign in'}
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </div>
